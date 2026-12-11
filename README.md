@@ -22,6 +22,24 @@
 
 [在线时间线与历届实录](https://naturedu.github.io/nsfc-phd/#timeline) · [函评注意要点](https://naturedu.github.io/nsfc-phd/#mail-review) · [会评与答辩准备](https://naturedu.github.io/nsfc-phd/#panel-review) · [仓库内完整时间线](references/timeline.md)
 
+## 按当前申请任务使用技能
+
+已有 `$nsfc-phd` 可直接分派下列九项任务。也可以下载独立技能包，解压后将所需的 `nsfc-phd-*` 文件夹放入 Codex 的技能目录（通常为 `~/.codex/skills/`）。每项都附独立入口和离线匿名经验索引。
+
+| 调用名 | 拿什么来用 | 会得到什么 |
+|---|---|---|
+| `$nsfc-phd-topic` | 一个观察、一段研究记录或两个备选题目 | 候选科学问题、取舍理由、最缺的一项证据 |
+| `$nsfc-phd-contribution` | 博士论文提纲、团队分工和拟申报内容 | 本人贡献、既有工作与拟新增工作的对照 |
+| `$nsfc-phd-research-design` | 核心假设和拟采用的方法 | 每项方法能回答什么、哪些结果能区分不同解释 |
+| `$nsfc-phd-feasibility` | 前期结果、资源和剩余研究时间 | 已有证据、关键依赖、失败时可调整之处 |
+| `$nsfc-phd-draft-review` | 摘要或申请书草稿 | 定位到段落的修改单和复核标准 |
+| `$nsfc-phd-nomination` | 本校当年推荐通知和已备材料 | 院系、校级、系统递交的倒排表及材料缺口 |
+| `$nsfc-phd-mail-review` | 书面评议意见及对应送审稿 | 意见原意、稿件位置、补证动作和复核方式 |
+| `$nsfc-phd-panel-review` | 本轮答辩通知、一张关键图或讲稿 | 针对当轮时长的汇报提纲和模拟追问 |
+| `$nsfc-phd-resubmission` | 上轮稿件、真实反馈及正式结果 | 下次申请前要补的证据、要改的设计与完成标志 |
+
+[下载九项独立 Skills（ZIP）](https://naturedu.github.io/nsfc-phd/assets/downloads/nsfc-phd-application-skills.zip) · [逐项阅读工作流](references/application-workflows.md) · [公开同类技能与适用范围](references/related-skills.md)
+
 ## 分别使用函评和会评工作流
 
 | 你手头的材料 | 怎么问技能 | 指南与对应经验 |
@@ -33,7 +51,7 @@
 
 [打开历年申请经验查询页](https://naturedu.github.io/nsfc-phd/experience.html?view=anonymous) · [阅读公众号宣传稿](https://naturedu.github.io/nsfc-phd/wechat.html) · [下载经验索引 JSON](data/experience-index-2026-12-11.json)
 
-截至 2026 年 12 月 11 日，两轮检索合并收录 **30 篇**（本轮新增 **12 篇**），其中亲历者自述 10 篇、高校活动回顾 17 篇、机构刊载 3 篇。匿名页可按主题、阶段和分享年份查询。[署名索引](https://naturedu.github.io/nsfc-phd/experience.html)另支持检索公开署名和学校。每条附来源。个别原站访问超时的条目标注了核对正文的方式，能追溯到微信公众号的另列微信文章链接。[历次检索范围](references/social-review-2026-12-11.md) · [微信公众号公开来源](references/wechat-index-2026-12-11.md)
+截至 2026 年 12 月 11 日，三轮整理共收录 **38 篇**（本轮新增 **8 篇**），其中亲历者自述 11 篇、高校活动回顾 19 篇、机构刊载 8 篇。[逐篇匿名目录](references/experience-reading-list.md)列出每篇能借鉴的具体做法与出处。匿名页可按主题、阶段和分享年份查询。[署名索引](https://naturedu.github.io/nsfc-phd/experience.html)另支持检索公开署名和学校。每条附来源。个别原站访问超时的条目标注了核对正文的方式，能追溯到微信公众号的另列微信文章链接。[历次检索范围](references/social-review-2026-12-11.md) · [微信公众号公开来源](references/wechat-index-2026-12-11.md)
 
 ## 包含什么
 

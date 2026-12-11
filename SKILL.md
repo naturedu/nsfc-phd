@@ -1,6 +1,6 @@
 ---
 name: nsfc-phd
-description: 检索国自然青年学生基础研究项目（博士研究生）的官方通知和公开经验，核对历年时间线、获批名单与附件，分别支持函评材料审读、书面意见复盘及会评答辩准备。
+description: 支持国自然青年学生基础研究项目（博士研究生）从选题、与学位论文的区分、研究设计和前期基础审查，到校内推荐、函评意见处理、会评演练与再次申请。按需检索历年通知、匿名经验、时间线、名单与附件。
 ---
 
 # NSFC PhD · 国自然博士生项目
@@ -15,9 +15,13 @@ description: 检索国自然青年学生基础研究项目（博士研究生）�
 | 管理科学部G0401/G0405，代表作、PPT、函评与会评 | [2026五部分指南](references/management-2026.md)及[证据定位](references/management-sources.md) | 全国/校内节点、选口边界及有依据的准备分析 |
 | 查推荐、递交、函评、会评和获批时间 | [时间线](references/timeline.md) | 2023—2026 分年分层时间线、函评与会评要点、附源倒排计划 |
 | 小红书、公众号、抖音、微博经验检索 | [四平台检索](references/social-research.md)及[采集工具](references/collector.md) | 去重帖子索引、转述、检索日志、实际覆盖范围 |
-| 选题、材料审校、答辩准备 | [申请准备](references/application.md) | 研究证据清单、差距诊断、本人需补充的问题 |
+| 有题目、前期结果、草稿，或准备再次申请 | [九项申请工作流](references/application-workflows.md)及[申请准备](references/application.md) | 按当前材料交付选题比较、本人贡献对照、设计核查、修改单或下一轮行动表 |
 | 查历年获批人、单位、题目 | [名单说明](references/roster.md) | 从 data/roster-public.csv 按年/单位筛选的有源记录 |
 | 下载模板、推荐表和说明 | [附件索引](references/attachments.md) | 可访问文件及下载清单；失败原因单列 |
+
+## 从申请人手里的材料开始
+
+先根据用户此刻的问题打开[申请工作流](references/application-workflows.md)的对应小节。有初步想法时，从已有观察找可检验的问题。有草稿时，将关键主张定位到段落，并写清哪一项真实材料能支持它。只有意见而没有原稿时，可以梳理原意，稿件位置留给本人对照。用户要求整理全部经验时，[逐篇匿名目录](references/experience-reading-list.md)覆盖已收录的每一条，并可按年份回到来源。需要横向比较其他开源工具时再读[相关技能与适用条件](references/related-skills.md)。
 
 ## 按评审阶段调用
 

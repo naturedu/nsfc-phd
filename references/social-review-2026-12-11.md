@@ -71,3 +71,20 @@
 - 2025 年 · 高校活动回顾 · [从校内遴选到两轮评审](https://se-office.ruc.edu.cn/xwdt/d800b44d32d64f45ba9886e054434c7f.htm)
 
 按正文另编了[函评摘录](https://naturedu.github.io/nsfc-phd/experience.html?view=anonymous&stage=mail)和[会评与答辩准备摘录](https://naturedu.github.io/nsfc-phd/experience.html?view=anonymous&stage=panel)。前者 6 篇，后者 20 篇（含明确标出的模拟答辩），其中 6 篇同时涉及两轮。相关摘录各自标明来源能证实的细节；其他写作与选题材料仍保留在全部 30 篇中。
+
+## 第三轮回查（2026 年 12 月 11 日）
+
+从以往整理过的资料、时间线引文、微信公众号线索及机构报道回到原文，找出了以下 8 条此前未进入经验索引的材料。两场不同日期的校内分享会分别入列。微信原链和同篇机构刊载在索引中共用一条。原站超时的 1 条按可读的完整索引正文归纳，在该条注明了阅读方式。
+
+- 2024 年 · 机构刊载 · [校内推荐时怎样安排多轮答辩](https://cm.hust.edu.cn/info/1695/34200.htm)
+- 2024 年 · 机构刊载 · [集中培训外，还能向谁请教自己的问题](https://www.shsmu.edu.cn/news/info/1002/27496.htm)
+- 2025 年 · 亲历者自述 · [从一次服务里没被听懂的需求出发](https://m.thepaper.cn/newsDetail_forward_29853620)
+- 2025 年 · 机构刊载 · [从前期发现里找到可以继续追问的问题](https://news.nankai.edu.cn/mtnk/system/2025/02/22/030065681.shtml)
+- 2026 年 · 高校活动回顾 · [确定研究切口以后怎样准备申请书](https://news.hust.edu.cn/info/1003/57961.htm)
+- 2026 年 · 高校活动回顾 · [怎样从平时的记录里捡回选题线索](https://www.tjmu.edu.cn/info/1049/11858.htm)
+- 2024 年 · 机构刊载 · [申报书辅导之后怎样接上预答辩](https://news.fudan.edu.cn/2024/0522/c40a140685/page.htm)
+- 2024 年 · 机构刊载 · [通过校内推荐以后还能找谁讨论](https://bme.fudan.edu.cn/35/c5/c26876a669125/page.htm)
+
+加上首轮 18 篇和第二轮 12 篇，共 38 篇。按发表年分别为 2024 年 15 篇、2025 年 13 篇、2026 年 10 篇。有对应微信原链的经验共 3 篇。6 篇有函评摘录，23 篇有会评或答辩准备摘录，二者重叠 6 篇。更多来源的正文只涉及选题、写作和校内支持，仍可在[逐篇目录](experience-reading-list.md)查到。
+
+[首批申请人的节点](https://healthsafety.fudan.edu.cn/a/2458)、[下一届的节点](https://sph.fudan.edu.cn/a/2598)及[申请人署名的获批消息](https://irh.hust.edu.cn/info/1126/2002.htm)可佐证评审流程或结果。逐份反馈和现场题目仍未公开。[川大化学学院后续报道](https://chem.scu.edu.cn/info/1036/8003.htm)沿用[首届同院报道](https://chem.scu.edu.cn/info/1036/6712.htm)中关于模拟答辩的表述，保留为佐证。此次回查新增的小红书站内笔记和抖音作品均为 0。GitHub 技能仓库另见[工具来源与适用条件](related-skills.md)。
