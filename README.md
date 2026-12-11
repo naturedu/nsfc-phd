@@ -8,6 +8,10 @@
 
 ## 申请时间线、函评与会评
 
+[![博士生国自然申请时间线，标出推荐、填报、函评和会评阶段](assets/timeline/nsfc-phd-timeline-zh.png)](https://naturedu.github.io/nsfc-phd/assets/timeline/nsfc-phd-timeline-zh.png)
+
+[打开时间线原图（PNG）](https://naturedu.github.io/nsfc-phd/assets/timeline/nsfc-phd-timeline-zh.png) · [可编辑源图（SVG）](assets/timeline/nsfc-phd-timeline-zh.svg) · [阅读文字版与逐条来源](references/timeline.md)
+
 **2026 年 9 月 14 日前**由依托单位报送推荐名单，**9 月 14 日至 10 月 10 日**完成系统填报和单位提交。正式受理后的评审依次为函评、会评，随后按程序批准。截至 12 月 11 日，本次检索未核实本年度全国统一函评结束日、答辩日或放榜日。[全国专项通知第 5 页](https://me.sjtu.edu.cn/YanJS/upload/6-WJTZ.pdf#page=5)
 
 | 申请年度 | 有公开记录的答辩日 | 结果记录 |

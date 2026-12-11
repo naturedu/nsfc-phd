@@ -4,6 +4,10 @@
 
 ## 2026 年，从推荐到评审
 
+[![博士生国自然申请时间线，标出推荐、填报、函评和会评阶段](../assets/timeline/nsfc-phd-timeline-zh.png)](https://naturedu.github.io/nsfc-phd/assets/timeline/nsfc-phd-timeline-zh.png)
+
+[打开时间线原图（PNG）](https://naturedu.github.io/nsfc-phd/assets/timeline/nsfc-phd-timeline-zh.png) · [可编辑源图（SVG）](../assets/timeline/nsfc-phd-timeline-zh.svg) · [在线阅读文字版与逐条来源](https://naturedu.github.io/nsfc-phd/#review-2026)
+
 | 时间 | 环节和适用范围 | 申请人要留意什么 |
 |---|---|---|
 | 5 月 29 日至 6 月 30 日 | 湖南大学预遴选，6 月 30 日前由学院报送。同一通知还涉及省级项目。 | 在本校启动时就确认申报类别、学籍、导师同意及院系最早截止日。[学校通知](https://kyy.hnu.edu.cn/info/1066/10784.htm) |
