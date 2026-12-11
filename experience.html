@@ -89,7 +89,9 @@
     const status = byId('status');
     const notice = byId('notice');
     const retry = byId('retry');
-    const anonymousView = new URLSearchParams(location.search).get('view') === 'anonymous';
+    const params = new URLSearchParams(location.search);
+    const anonymousView = params.get('view') === 'anonymous';
+    queryInput.value = params.get('q') || '';
     const download = document.querySelector('.download');
     if (anonymousView) {
       document.title = '申请经验匿名查询 · 国自然博士生项目';
@@ -107,7 +109,7 @@
       const links = [
         ['./wechat.html', '阅读项目介绍'],
         ['https://github.com/naturedu/nsfc-phd/blob/main/references/wechat-index-2026-12-11.md', '查看微信来源和公开署名'],
-        ['https://github.com/naturedu/nsfc-phd/blob/main/references/social-review-2026-12-11.md', '查看三平台检索记录']
+        ['https://github.com/naturedu/nsfc-phd/blob/main/references/social-review-2026-12-11.md', '查看历次检索记录']
       ];
       for (const [url, label] of links) {
         if (additional.childNodes.length) additional.append(' · ');
@@ -206,11 +208,19 @@
         retry.hidden = false;
       }
     }
+    function updateQuery() {
+      const url = new URL(location.href);
+      if (queryInput.value.trim()) url.searchParams.set('q', queryInput.value);
+      else url.searchParams.delete('q');
+      if (url.href !== location.href) history.replaceState(null, '', url);
+      render();
+    }
+    queryInput.addEventListener('change', updateQuery);
     queryInput.addEventListener('input', render);
     yearSelect.addEventListener('change', render);
     kindSelect.addEventListener('change', render);
-    byId('filters').addEventListener('submit', event => { event.preventDefault(); render(); });
-    byId('filters').addEventListener('reset', () => { requestAnimationFrame(render); });
+    byId('filters').addEventListener('submit', event => { event.preventDefault(); updateQuery(); });
+    byId('filters').addEventListener('reset', () => { requestAnimationFrame(updateQuery); });
     retry.addEventListener('click', load);
     load();
   </script>

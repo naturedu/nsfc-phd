@@ -6,11 +6,23 @@
 
 ![NSFC PhD Skills 封面](assets/cover.svg)
 
+## 申请时间线、函评与会评
+
+**2026 年 9 月 14 日前**由依托单位报送推荐名单，**9 月 14 日至 10 月 10 日**完成系统填报和单位提交。正式受理后的评审依次为函评、会评，随后按程序批准。截至 12 月 11 日，本次检索未核实本年度全国统一函评结束日、答辩日或放榜日。[全国专项通知第 5 页](https://me.sjtu.edu.cn/YanJS/upload/6-WJTZ.pdf#page=5)
+
+| 申请年度 | 有公开记录的答辩日 | 结果记录 |
+|---|---|---|
+| 2023 首批 | 2024 年 3 月 23 日，杭州一名申请人 | 该项目 4 月 15 日正式获批。[申请单位记录](https://healthsafety.fudan.edu.cn/a/2458) |
+| 2024 | 11 月 23 日，杭州一名申请人 | 该项目 12 月 3 日正式获批。[申请单位记录](https://sph.fudan.edu.cn/a/2598) |
+| 2025 | 11 月 29 日，华东师大 13 名博士生 | 校方记载基金委于 12 月 10 日公布该年度结果。[华东师大报道](https://www.ecnu.edu.cn/info/1094/71202.htm) |
+
+[在线时间线与历届实录](https://naturedu.github.io/nsfc-phd/#timeline) · [函评注意要点](https://naturedu.github.io/nsfc-phd/#mail-review) · [会评与答辩准备](https://naturedu.github.io/nsfc-phd/#panel-review) · [仓库内完整时间线](references/timeline.md)
+
 ## 在线查询与公众号介绍
 
 [打开历年申请经验查询页](https://naturedu.github.io/nsfc-phd/experience.html?view=anonymous) · [阅读公众号宣传稿](https://naturedu.github.io/nsfc-phd/wechat.html) · [下载经验索引 JSON](data/experience-index-2026-12-11.json)
 
-2026 年 12 月 11 日按项目启动以来的年份回查了申请、校内遴选、函评和答辩经验。可按学校、分享人、阶段和页面发表年份筛选。每条附可读原文，能追溯到微信公众号的另列微信文章链接。[三平台检索范围](references/social-review-2026-12-11.md) · [微信公众号公开来源](references/wechat-index-2026-12-11.md)
+截至 2026 年 12 月 11 日，两轮检索合并收录 **29 篇**（本轮新增 **11 篇**），其中亲历者自述 10 篇、高校活动回顾 16 篇、机构刊载 3 篇。匿名页可按主题、阶段和分享年份查询。[署名索引](https://naturedu.github.io/nsfc-phd/experience.html)另支持检索公开署名和学校。每条附来源。个别原站访问超时的条目标注了核对正文的方式，能追溯到微信公众号的另列微信文章链接。[历次检索范围](references/social-review-2026-12-11.md) · [微信公众号公开来源](references/wechat-index-2026-12-11.md)
 
 ## 包含什么
 
