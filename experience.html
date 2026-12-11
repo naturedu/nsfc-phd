@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#132b39">
-  <meta name="description" content="按年份、公开署名、学校和申报环节，查找国自然博士生项目的申请经验及公开来源。">
+  <meta name="description" content="按年份、主题和申报环节，查找国自然博士生项目的申请经验及公开来源。">
   <title>申请经验查询 · 国自然博士生项目</title>
   <style>
     :root{color-scheme:light;--ink:#132b39;--text:#29454c;--quiet:#50666b;--green:#175a50;--line:#c8d5cf;--paper:#f7f8f4;--white:#fff;--accent:#c7e9df}
@@ -48,15 +48,15 @@
 <body>
   <header>
     <div class="wrap intro">
-      <a class="home" href="./index.html">← 国自然博士生项目资料册</a>
+      <a class="home" href="#filters">国自然博士生项目 · 经验检索</a>
       <h1>申请经验查询</h1>
-      <p>检索从 2023 年项目试点开始。当前资料发表于 2024–2026 年，包含申请人访谈、手记和高校交流记录。可按发表年份筛选。</p>
+      <p id="intro">本页按分享年份和申报环节整理公开经验。点击来源链接后，原文会显示公开署名。</p>
     </div>
   </header>
   <main class="wrap">
     <form id="filters" role="search" aria-label="筛选申请经验">
       <div class="field"><label for="query">关键词</label>
-        <input id="query" type="search" placeholder="搜索题名、署名、学校或申报环节" autocomplete="off" enterkeyhint="search">
+        <input id="query" type="search" placeholder="搜索主题、经验内容或申报环节" autocomplete="off" enterkeyhint="search">
       </div>
       <div class="filters">
         <div class="field"><label for="year">发布年份</label>
@@ -71,12 +71,12 @@
       </div>
     </form>
     <div class="results-bar"><span id="status" role="status" aria-live="polite">正在加载资料…</span>
-      <a class="download" href="./data/experience-index-2026-12-11.json" download>下载全部记录（JSON）</a>
+      <a class="download" href="./data/experience-anonymous-2026-12-11.json" download>下载匿名记录（JSON）</a>
     </div>
     <p id="notice" hidden></p>
     <button type="button" id="retry" hidden>重新加载</button>
     <ul id="results" aria-label="查询结果"></ul>
-    <p><a href="./wechat.html">阅读项目介绍</a> · <a href="https://github.com/naturedu/nsfc-phd/blob/main/references/wechat-index-2026-12-11.md">查看微信来源和公开署名</a> · <a href="https://github.com/naturedu/nsfc-phd/blob/main/references/social-review-2026-12-11.md">查看三平台检索记录</a></p>
+    <p id="additional" hidden></p>
     <noscript><p>请启用 JavaScript 使用筛选功能，也可以通过上方链接下载资料。</p></noscript>
   </main>
   <script>
@@ -89,6 +89,34 @@
     const status = byId('status');
     const notice = byId('notice');
     const retry = byId('retry');
+    const anonymousView = new URLSearchParams(location.search).get('view') === 'anonymous';
+    const download = document.querySelector('.download');
+    if (anonymousView) {
+      document.title = '申请经验匿名查询 · 国自然博士生项目';
+      document.querySelector('h1').textContent = '申请经验匿名查询';
+      document.querySelector('label[for="year"]').textContent = '分享年份';
+    } else {
+      const home = document.querySelector('.home');
+      home.href = './index.html';
+      home.textContent = '← 国自然博士生项目资料册';
+      byId('intro').textContent = '检索从 2023 年项目试点开始。当前资料发表于 2024–2026 年，包含申请人访谈、手记和高校交流记录。可按发表年份筛选。';
+      queryInput.placeholder = '搜索题名、署名、学校或申报环节';
+      download.href = './data/experience-index-2026-12-11.json';
+      download.textContent = '下载全部记录（JSON）';
+      const additional = byId('additional');
+      const links = [
+        ['./wechat.html', '阅读项目介绍'],
+        ['https://github.com/naturedu/nsfc-phd/blob/main/references/wechat-index-2026-12-11.md', '查看微信来源和公开署名'],
+        ['https://github.com/naturedu/nsfc-phd/blob/main/references/social-review-2026-12-11.md', '查看三平台检索记录']
+      ];
+      for (const [url, label] of links) {
+        if (additional.childNodes.length) additional.append(' · ');
+        const link = element('a', label);
+        link.href = url;
+        additional.append(link);
+      }
+      additional.hidden = false;
+    }
     let records = [];
     let ready = false;
     function element(tag, value, style) {
@@ -155,14 +183,16 @@
       notice.hidden = true;
       status.textContent = '正在加载资料…';
       try {
-        const response = await fetch(document.querySelector('.download').href);
+        const response = await fetch(download.href);
         if (!response.ok) throw new Error('unavailable');
         const data = await response.json();
         if (!Array.isArray(data)) throw new Error('invalid index');
-        const fields = ['title','publisher','speaker','date','kind','tags','summary','url','original_url'];
+        const fields = ['title','kind','tags','summary','url','original_url',...(anonymousView ? ['year'] : ['date','publisher','speaker'])];
         records = data.map(record => {
           if (!record || typeof record.title !== 'string' || !record.title.trim()) throw new Error('missing title');
-          return Object.fromEntries(fields.map(key => [key, typeof record[key] === 'string' ? record[key].trim() : '']));
+          const item = Object.fromEntries(fields.map(key => [key, typeof record[key] === 'string' ? record[key].trim() : '']));
+          if (anonymousView) item.date = /^\d{4}$/.test(item.year) ? item.year : '';
+          return item;
         }).sort((a, b) => b.date.localeCompare(a.date, 'zh-CN'));
         const years = [...new Set(records.map(yearOf).filter(Boolean))].sort().reverse();
         yearSelect.length = 1;

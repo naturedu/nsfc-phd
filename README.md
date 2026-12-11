@@ -8,7 +8,7 @@
 
 ## 在线查询与公众号介绍
 
-[打开历年申请经验查询页](https://naturedu.github.io/nsfc-phd/experience.html) · [阅读公众号宣传稿](https://naturedu.github.io/nsfc-phd/wechat.html) · [下载经验索引 JSON](data/experience-index-2026-12-11.json)
+[打开历年申请经验查询页](https://naturedu.github.io/nsfc-phd/experience.html?view=anonymous) · [阅读公众号宣传稿](https://naturedu.github.io/nsfc-phd/wechat.html) · [下载经验索引 JSON](data/experience-index-2026-12-11.json)
 
 2026 年 12 月 11 日按项目启动以来的年份回查了申请、校内遴选、函评和答辩经验。可按学校、分享人、阶段和页面发表年份筛选。每条附可读原文，能追溯到微信公众号的另列微信文章链接。[三平台检索范围](references/social-review-2026-12-11.md) · [微信公众号公开来源](references/wechat-index-2026-12-11.md)
 
