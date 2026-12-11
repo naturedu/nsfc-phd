@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132b39">
+  <meta name="description" content="按年份、公开署名、学校和申报环节，查找国自然博士生项目的申请经验及公开来源。">
+  <title>申请经验查询 · 国自然博士生项目</title>
+  <style>
+    :root{color-scheme:light;--ink:#132b39;--text:#29454c;--quiet:#50666b;--green:#175a50;--line:#c8d5cf;--paper:#f7f8f4;--white:#fff;--accent:#c7e9df}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--text);font:16px/1.7 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;overflow-wrap:anywhere}
+    .wrap{width:min(calc(100% - 40px),850px);margin-inline:auto}
+    header{background:var(--ink);color:#fcf7e9}
+    .intro{padding-block:25px 34px}
+    .home{color:var(--accent);font-size:.88rem;text-decoration:none}
+    .home:hover{text-decoration:underline}
+    h1{margin:20px 0 5px;font-size:clamp(1.85rem,4vw,2.7rem);line-height:1.25}
+    header p{margin:0;color:#d7e2dd}
+    main{padding-block:26px 44px}
+    form{padding:18px 20px;background:var(--white);border:1px solid var(--line);border-radius:9px}
+    .field{display:grid;gap:4px;align-content:start;min-width:0}
+    label{font-weight:650;color:var(--ink);font-size:.87rem}
+    input,select,button{font:inherit;color:var(--ink);min-height:44px}
+    input,select{width:100%;background:white;border:1px solid #9aafaa;border-radius:5px;padding:7px 10px}
+    input::placeholder{color:#627579;opacity:1}
+    .filters{display:grid;grid-template-columns:1fr 1.4fr auto;align-items:end;gap:14px;margin-top:12px}
+    button{border:1px solid #547a70;background:#edf5f0;color:var(--green);border-radius:5px;padding:5px 14px;cursor:pointer}
+    button:hover{background:#dcebe2}
+    a{color:var(--green);text-underline-offset:3px}
+    :focus-visible{outline:3px solid #cf8317;outline-offset:3px}
+    .results-bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;justify-content:space-between;margin:25px 0 8px;padding-bottom:9px;border-bottom:2px solid var(--ink)}
+    #status{font-weight:700;color:var(--ink)}
+    .download{font-size:.88rem}
+    #results{padding:0;margin:0;list-style:none}
+    #results li{padding:18px 0 19px;border-bottom:1px solid var(--line)}
+    h2{font-size:clamp(1.05rem,2.6vw,1.3rem);color:var(--ink);line-height:1.5;margin:4px 0}
+    article p{margin:4px 0}
+    .meta,.byline,.tags{font-size:.88rem;color:var(--quiet)}
+    .meta{color:var(--green);font-weight:650}
+    .links{display:flex;flex-wrap:wrap;gap:2px 18px}
+    .links a{min-height:36px;display:inline-flex;align-items:center;font-weight:600}
+    #notice{margin:20px 0}
+    #retry{margin:0 0 18px}
+    @media(max-width:550px){.wrap{width:calc(100% - 28px)}.intro{padding-block:18px 25px}main{padding-top:16px}form{padding:14px}.filters{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:9px}.filters button{justify-self:start;grid-column:1/-1}.links a{min-height:44px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap intro">
+      <a class="home" href="./index.html">← 国自然博士生项目资料册</a>
+      <h1>申请经验查询</h1>
+      <p>检索从 2023 年项目试点开始。当前资料发表于 2024–2026 年，包含申请人访谈、手记和高校交流记录。可按发表年份筛选。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <form id="filters" role="search" aria-label="筛选申请经验">
+      <div class="field"><label for="query">关键词</label>
+        <input id="query" type="search" placeholder="搜索题名、署名、学校或申报环节" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="filters">
+        <div class="field"><label for="year">发布年份</label>
+          <select id="year"><option value="">全部年份</option></select>
+        </div>
+        <div class="field"><label for="kind">资料类别</label>
+          <select id="kind">
+            <option value="">全部类别</option><option>亲历者自述</option><option>高校活动回顾</option><option>机构刊载</option>
+          </select>
+        </div>
+        <button type="reset">清空筛选</button>
+      </div>
+    </form>
+    <div class="results-bar"><span id="status" role="status" aria-live="polite">正在加载资料…</span>
+      <a class="download" href="./data/experience-index-2026-12-11.json" download>下载全部记录（JSON）</a>
+    </div>
+    <p id="notice" hidden></p>
+    <button type="button" id="retry" hidden>重新加载</button>
+    <ul id="results" aria-label="查询结果"></ul>
+    <p><a href="./wechat.html">阅读项目介绍</a> · <a href="https://github.com/naturedu/nsfc-phd/blob/main/references/wechat-index-2026-12-11.md">查看微信来源和公开署名</a> · <a href="https://github.com/naturedu/nsfc-phd/blob/main/references/social-review-2026-12-11.md">查看三平台检索记录</a></p>
+    <noscript><p>请启用 JavaScript 使用筛选功能，也可以通过上方链接下载资料。</p></noscript>
+  </main>
+  <script>
+    'use strict';
+    const byId = id => document.getElementById(id);
+    const queryInput = byId('query');
+    const yearSelect = byId('year');
+    const kindSelect = byId('kind');
+    const output = byId('results');
+    const status = byId('status');
+    const notice = byId('notice');
+    const retry = byId('retry');
+    let records = [];
+    let ready = false;
+    function element(tag, value, style) {
+      const node = document.createElement(tag);
+      if (value) node.textContent = value;
+      if (style) node.className = style;
+      return node;
+    }
+    function webUrl(value) {
+      if (!value) return null;
+      try {
+        const parsed = new URL(value);
+        return ['http:', 'https:'].includes(parsed.protocol) ? parsed : null;
+      } catch {
+        return null;
+      }
+    }
+    function sourceLink(url, label) {
+      const link = element('a', label);
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      return link;
+    }
+    function yearOf(item) {
+      return (item.date.match(/^(\d{4})/) || [])[1] || '';
+    }
+    function displayRecord(item) {
+      const row = element('li');
+      const article = element('article');
+      article.append(element('p', [item.kind, item.date].filter(Boolean).join(' · '), 'meta'));
+      article.append(element('h2', item.title));
+      const credits = [item.publisher, item.speaker && item.speaker !== item.publisher ? item.speaker : ''].filter(Boolean);
+      if (credits.length) article.append(element('p', credits.join(' · '), 'byline'));
+      if (item.summary) article.append(element('p', item.summary));
+      if (item.tags) article.append(element('p', item.tags, 'tags'));
+      const links = element('div', '', 'links');
+      const source = webUrl(item.url);
+      const original = webUrl(item.original_url);
+      const isWeChat = url => url.hostname === 'mp.weixin.qq.com';
+      if (source) links.append(sourceLink(source, isWeChat(source) ? '微信原文' : '来源原文'));
+      if (original && original.href !== source?.href) links.append(sourceLink(original, isWeChat(original) ? '微信原链' : '原始链接'));
+      if (links.childElementCount) article.append(links);
+      row.append(article);
+      return row;
+    }
+    function render() {
+      if (!ready) return;
+      const terms = queryInput.value.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const visible = records.filter(item => {
+        if (yearSelect.value && yearOf(item) !== yearSelect.value) return false;
+        if (kindSelect.value && item.kind !== kindSelect.value) return false;
+        const searchable = [item.title, item.publisher, item.speaker, item.tags, item.summary].join(' ').normalize('NFKC').toLowerCase();
+        return terms.every(term => searchable.includes(term));
+      });
+      status.textContent = '显示 ' + visible.length + ' 条，共 ' + records.length + ' 条';
+      notice.hidden = visible.length > 0;
+      notice.textContent = !records.length ? '资料索引目前没有记录。' : '没有符合条件的记录。请试试其他关键词，或清空筛选。';
+      output.replaceChildren(...visible.map(displayRecord));
+    }
+    async function load() {
+      ready = false;
+      retry.hidden = true;
+      notice.hidden = true;
+      status.textContent = '正在加载资料…';
+      try {
+        const response = await fetch(document.querySelector('.download').href);
+        if (!response.ok) throw new Error('unavailable');
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error('invalid index');
+        const fields = ['title','publisher','speaker','date','kind','tags','summary','url','original_url'];
+        records = data.map(record => {
+          if (!record || typeof record.title !== 'string' || !record.title.trim()) throw new Error('missing title');
+          return Object.fromEntries(fields.map(key => [key, typeof record[key] === 'string' ? record[key].trim() : '']));
+        }).sort((a, b) => b.date.localeCompare(a.date, 'zh-CN'));
+        const years = [...new Set(records.map(yearOf).filter(Boolean))].sort().reverse();
+        yearSelect.length = 1;
+        years.forEach(year => yearSelect.add(new Option(year, year)));
+        ready = true;
+        render();
+      } catch {
+        status.textContent = '资料索引未能加载';
+        notice.textContent = location.protocol === 'file:' ? '直接打开本地 HTML 时，浏览器可能无法读取同目录的资料。请从项目网站打开本页，或下载 JSON 查看。' : '请重试，或使用上方链接直接查看资料文件。';
+        notice.hidden = false;
+        retry.hidden = false;
+      }
+    }
+    queryInput.addEventListener('input', render);
+    yearSelect.addEventListener('change', render);
+    kindSelect.addEventListener('change', render);
+    byId('filters').addEventListener('submit', event => { event.preventDefault(); render(); });
+    byId('filters').addEventListener('reset', () => { requestAnimationFrame(render); });
+    retry.addEventListener('click', load);
+    load();
+  </script>
+</body>
+</html>
