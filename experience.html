@@ -24,7 +24,7 @@
     input,select,button{font:inherit;color:var(--ink);min-height:44px}
     input,select{width:100%;background:white;border:1px solid #9aafaa;border-radius:5px;padding:7px 10px}
     input::placeholder{color:#627579;opacity:1}
-    .filters{display:grid;grid-template-columns:1fr 1.4fr auto;align-items:end;gap:14px;margin-top:12px}
+    .filters{display:grid;grid-template-columns:1fr 1fr 1.4fr auto;align-items:end;gap:14px;margin-top:12px}
     button{border:1px solid #547a70;background:#edf5f0;color:var(--green);border-radius:5px;padding:5px 14px;cursor:pointer}
     button:hover{background:#dcebe2}
     a{color:var(--green);text-underline-offset:3px}
@@ -42,7 +42,7 @@
     .links a{min-height:36px;display:inline-flex;align-items:center;font-weight:600}
     #notice{margin:20px 0}
     #retry{margin:0 0 18px}
-    @media(max-width:550px){.wrap{width:calc(100% - 28px)}.intro{padding-block:18px 25px}main{padding-top:16px}form{padding:14px}.filters{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:9px}.filters button{justify-self:start;grid-column:1/-1}.links a{min-height:44px}}
+    @media(max-width:550px){.wrap{width:calc(100% - 28px)}.intro{padding-block:18px 25px}main{padding-top:16px}form{padding:14px}.filters{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:9px}.filters button{justify-self:start}.links a{min-height:44px}}
   </style>
 </head>
 <body>
@@ -59,6 +59,9 @@
         <input id="query" type="search" placeholder="搜索主题、经验内容或申报环节" autocomplete="off" enterkeyhint="search">
       </div>
       <div class="filters">
+        <div class="field"><label for="stage">评审环节</label>
+          <select id="stage"><option value="">全部环节</option><option value="mail">函评（书面评审）</option><option value="panel">会评与答辩准备</option></select>
+        </div>
         <div class="field"><label for="year">发布年份</label>
           <select id="year"><option value="">全部年份</option></select>
         </div>
@@ -85,6 +88,7 @@
     const queryInput = byId('query');
     const yearSelect = byId('year');
     const kindSelect = byId('kind');
+    const stageSelect = byId('stage');
     const output = byId('results');
     const status = byId('status');
     const notice = byId('notice');
@@ -92,6 +96,7 @@
     const params = new URLSearchParams(location.search);
     const anonymousView = params.get('view') === 'anonymous';
     queryInput.value = params.get('q') || '';
+    if (['mail', 'panel'].includes(params.get('stage'))) stageSelect.value = params.get('stage');
     const download = document.querySelector('.download');
     if (anonymousView) {
       document.title = '申请经验匿名查询 · 国自然博士生项目';
@@ -153,8 +158,10 @@
       article.append(element('h2', item.title));
       const credits = [item.publisher, item.speaker && item.speaker !== item.publisher ? item.speaker : ''].filter(Boolean);
       if (credits.length) article.append(element('p', credits.join(' · '), 'byline'));
-      if (item.summary) article.append(element('p', item.summary));
-      if (item.tags) article.append(element('p', item.tags, 'tags'));
+      const stage = stageSelect.value;
+      const summary = stage ? item[stage + '_review'] : item.summary;
+      if (summary) article.append(element('p', summary));
+      if (!stage && item.tags) article.append(element('p', item.tags, 'tags'));
       const links = element('div', '', 'links');
       const source = webUrl(item.url);
       const original = webUrl(item.original_url);
@@ -169,9 +176,12 @@
       if (!ready) return;
       const terms = queryInput.value.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
       const visible = records.filter(item => {
+        const stage = stageSelect.value;
+        if (stage && !item[stage + '_review']) return false;
         if (yearSelect.value && yearOf(item) !== yearSelect.value) return false;
         if (kindSelect.value && item.kind !== kindSelect.value) return false;
-        const searchable = [item.title, item.publisher, item.speaker, item.tags, item.summary].join(' ').normalize('NFKC').toLowerCase();
+        const content = stage ? [item[stage + '_review'], stage === 'mail' ? '函评 通讯评审' : '会评 会议评审'] : [item.tags, item.summary, item.mail_review, item.panel_review];
+        const searchable = [item.title, item.publisher, item.speaker, ...content].join(' ').normalize('NFKC').toLowerCase();
         return terms.every(term => searchable.includes(term));
       });
       status.textContent = '显示 ' + visible.length + ' 条，共 ' + records.length + ' 条';
@@ -189,7 +199,7 @@
         if (!response.ok) throw new Error('unavailable');
         const data = await response.json();
         if (!Array.isArray(data)) throw new Error('invalid index');
-        const fields = ['title','kind','tags','summary','url','original_url',...(anonymousView ? ['year'] : ['date','publisher','speaker'])];
+        const fields = ['title','kind','tags','summary','mail_review','panel_review','url','original_url',...(anonymousView ? ['year'] : ['date','publisher','speaker'])];
         records = data.map(record => {
           if (!record || typeof record.title !== 'string' || !record.title.trim()) throw new Error('missing title');
           const item = Object.fromEntries(fields.map(key => [key, typeof record[key] === 'string' ? record[key].trim() : '']));
@@ -212,6 +222,8 @@
       const url = new URL(location.href);
       if (queryInput.value.trim()) url.searchParams.set('q', queryInput.value);
       else url.searchParams.delete('q');
+      if (stageSelect.value) url.searchParams.set('stage', stageSelect.value);
+      else url.searchParams.delete('stage');
       if (url.href !== location.href) history.replaceState(null, '', url);
       render();
     }
@@ -219,6 +231,7 @@
     queryInput.addEventListener('input', render);
     yearSelect.addEventListener('change', render);
     kindSelect.addEventListener('change', render);
+    stageSelect.addEventListener('change', updateQuery);
     byId('filters').addEventListener('submit', event => { event.preventDefault(); updateQuery(); });
     byId('filters').addEventListener('reset', () => { requestAnimationFrame(updateQuery); });
     retry.addEventListener('click', load);

@@ -26,11 +26,15 @@
 
 ## 函评要点
 
+[函评审读与书面意见工作流](mail-review.md) · [函评经验摘录](https://naturedu.github.io/nsfc-phd/experience.html?view=anonymous&stage=mail)
+
 - **提交前，让读者只看标题和摘要就能复述你的问题。** 正文接着交代，已有研究解释了什么，你还要检验哪条假设，哪项已有数据支持你动手。申请代码应与实际问题及当年指南对应。[获批者交流记录](https://dq.westlake.edu.cn/info/1152/2115.htm) · [申请人写作回顾](https://ese.hust.edu.cn/info/1047/6022.htm)
 - **把博士论文、导师课题和本次申请放在一起核对。** 写清哪一步由你提出并完成，现有结果支撑哪项新任务，还需取得哪些材料。可请一位相邻领域同学读完独立复述，再修改容易被误解的地方。[专项申请要求](https://see.xidian.edu.cn/info/1053/104361.htm) · [跨领域沟通经验](https://www.thepaper.cn/newsDetail_forward_27529779)
 - **看清意见来自哪一轮。** 院内公示可能列分数，个人在获批后也可能回顾收到了几份意见。这些数字的适用范围限于该次评议。公开的 2026 年专项通知未列统一函评分数线、固定评委数或等级组合，也无法凭等待天数判断是否上会。[院内函评实例](https://ic.seu.edu.cn/2026/0831/c50970a581007/page.htm) · [基金委评审流程](https://soa.csu.edu.cn/info/1046/9801.htm)
 
 ## 会评与答辩要点
+
+[会评通知与答辩工作流](panel-review.md) · [会评经验摘录](https://naturedu.github.io/nsfc-phd/experience.html?view=anonymous&stage=panel)
 
 - **收到答辩通知后，先核对四项安排**。组织方、线上或线下、汇报和问答各多长、材料与署名要求。上交某学院的 5 分钟 PPT 是校内推荐材料要求。基金委当轮安排请看发给本人的通知。[校内 PPT 须知](https://me.sjtu.edu.cn/YanJS/upload/4-PPT.pdf) · [全国专项流程](https://see.xidian.edu.cn/info/1053/104361.htm)
 - **计时讲一遍，再让同学打断追问。** 正文讲清问题、关键证据和本人贡献，备用页留下最可能被追问的数据或方法。可先练习两个问题。关键假设不成立时怎样调整？与最接近的已有方法相比，新方法解决了什么？[获资助博士生手记](https://www.view.sdu.edu.cn/info/1012/209144.htm) · [汇报和时间管理经验](https://pharm.xmu.edu.cn/info/1046/108751.htm)

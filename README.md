@@ -2,7 +2,7 @@
 
 面向国家自然科学基金 **青年学生基础研究项目（博士研究生）** 的非官方技能包：查通知、看时间线、整理经验、查公开获批记录、找模板附件。
 
-[完整版本下载](https://github.com/naturedu/nsfc-phd/releases) · [G0401/G0405五部分分析](references/management-2026.md) · [HTML资料册](index.html) · [129个已取得的相关链接](references/all-links.md) · [链接CSV](data/all-source-links.csv) · [封面](assets/cover.svg) · [简介](INTRO.md)
+[下载当前技能 ZIP](https://github.com/naturedu/nsfc-phd/archive/refs/heads/main.zip) · [历史发布包](https://github.com/naturedu/nsfc-phd/releases) · [G0401/G0405五部分分析](references/management-2026.md) · [HTML资料册](index.html) · [129个已取得的相关链接](references/all-links.md) · [链接CSV](data/all-source-links.csv) · [封面](assets/cover.svg) · [简介](INTRO.md)
 
 ![NSFC PhD Skills 封面](assets/cover.svg)
 
@@ -18,11 +18,18 @@
 
 [在线时间线与历届实录](https://naturedu.github.io/nsfc-phd/#timeline) · [函评注意要点](https://naturedu.github.io/nsfc-phd/#mail-review) · [会评与答辩准备](https://naturedu.github.io/nsfc-phd/#panel-review) · [仓库内完整时间线](references/timeline.md)
 
+## 分别使用函评和会评工作流
+
+| 你手头的材料 | 怎么问技能 | 指南与对应经验 |
+|---|---|---|
+| 申请书草稿或书面评议意见 | 用 $nsfc-phd 做函评审读，指出每处主张需要哪项证据。如果附有真实意见，逐条对应送审稿。 | [函评指南](references/mail-review.md) · [只查函评经验](https://naturedu.github.io/nsfc-phd/experience.html?view=anonymous&stage=mail) |
+| 答辩通知、汇报提纲或 PPT | 用 $nsfc-phd 准备会评，先核对是哪一级答辩和可用时长，再围绕本人贡献模拟追问。 | [会评指南](references/panel-review.md) · [只查会评与答辩准备](https://naturedu.github.io/nsfc-phd/experience.html?view=anonymous&stage=panel) |
+
 ## 在线查询与公众号介绍
 
 [打开历年申请经验查询页](https://naturedu.github.io/nsfc-phd/experience.html?view=anonymous) · [阅读公众号宣传稿](https://naturedu.github.io/nsfc-phd/wechat.html) · [下载经验索引 JSON](data/experience-index-2026-12-11.json)
 
-截至 2026 年 12 月 11 日，两轮检索合并收录 **29 篇**（本轮新增 **11 篇**），其中亲历者自述 10 篇、高校活动回顾 16 篇、机构刊载 3 篇。匿名页可按主题、阶段和分享年份查询。[署名索引](https://naturedu.github.io/nsfc-phd/experience.html)另支持检索公开署名和学校。每条附来源。个别原站访问超时的条目标注了核对正文的方式，能追溯到微信公众号的另列微信文章链接。[历次检索范围](references/social-review-2026-12-11.md) · [微信公众号公开来源](references/wechat-index-2026-12-11.md)
+截至 2026 年 12 月 11 日，两轮检索合并收录 **30 篇**（本轮新增 **12 篇**），其中亲历者自述 10 篇、高校活动回顾 17 篇、机构刊载 3 篇。匿名页可按主题、阶段和分享年份查询。[署名索引](https://naturedu.github.io/nsfc-phd/experience.html)另支持检索公开署名和学校。每条附来源。个别原站访问超时的条目标注了核对正文的方式，能追溯到微信公众号的另列微信文章链接。[历次检索范围](references/social-review-2026-12-11.md) · [微信公众号公开来源](references/wechat-index-2026-12-11.md)
 
 ## 包含什么
 
